@@ -362,7 +362,7 @@ function Invoke-PsFzfGitPullRequests() {
             if ($null -ne $script:azCmdInfo) {
                 if ($filterCurrentUser) {
                     $currentUser = Invoke-Expression "az account show --query user.name --output tsv"
-                    $listAllPrsCmdJson = Invoke-Expression $('az repos pr list --status "active" --query "[].{title: title, number: pullRequestId, creator: createdBy.uniqueName}"' + "--creator $currentUser")
+                    $listAllPrsCmdJson = Invoke-Expression $('az repos pr list --status "active" --query "[].{title: title, number: pullRequestId, creator: createdBy.uniqueName}"' + " --creator $currentUser")
                 }
                 else {
                     $currentUser = $null
