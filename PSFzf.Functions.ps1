@@ -337,7 +337,8 @@ function Invoke-FuzzyScoop() {
     }
 
     if ($null -ne $result) {
-        Invoke-Expression "scoop $subcommand $($result -join ' ') $subcommandflags"
+        $extraFlags = @($subcommandflags -split '\s+' | Where-Object { $_ })
+        & scoop $subcommand @result @extraFlags
     }
 }
 
